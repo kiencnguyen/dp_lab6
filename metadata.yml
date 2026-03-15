@@ -1,0 +1,157 @@
+# Database Schema Description
+
+database_description: "Dow Jones Industrial Average (DJIA) companies database"
+
+tables:
+  company:
+    description: "Contains basic company information and metrics"
+    columns:
+      - name: symbol
+        type: varchar(4)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Stock ticker symbol, primary identifier"
+      
+      - name: name
+        type: varchar(31)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Full name of the company"
+      
+      - name: sector
+        type: varchar(22)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Economic sector classification"
+      
+      - name: industry
+        type: varchar(35)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Specific industry within sector"
+      
+      - name: country
+        type: varchar(13)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Country where company is headquartered"
+      
+      - name: website
+        type: varchar(38)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Company's official website URL"
+      
+      - name: market_cap
+        type: bigint(13)
+        nullable: true
+        default: NULL
+        description: "Market capitalization value"
+      
+      - name: pe_ratio
+        type: decimal(8,6)
+        nullable: true
+        default: NULL
+        description: "Price-to-earnings ratio"
+      
+      - name: dividend_yield
+        type: decimal(19,1)
+        nullable: true
+        default: NULL
+        description: "Annual dividend yield percentage"
+      
+      - name: 52_week_high
+        type: decimal(5,2)
+        nullable: true
+        default: NULL
+        description: "Highest stock price in the last 52 weeks"
+      
+      - name: 52_week_low
+        type: decimal(7,5)
+        nullable: true
+        default: NULL
+        description: "Lowest stock price in the last 52 weeks"
+      
+      - name: description
+        type: varchar(1999)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Detailed company description"
+
+  price:
+    description: "Contains historical price information for stocks"
+    columns:
+      - name: date
+        type: varchar(10)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Date of the price record (YYYY-MM-DD)"
+      
+      - name: symbol
+        type: varchar(4)
+        collation: utf8_general_ci
+        nullable: true
+        default: NULL
+        description: "Stock ticker symbol, references stocks table"
+      
+      - name: open
+        type: decimal(29,12)
+        nullable: true
+        default: NULL
+        description: "Opening price for the day"
+      
+      - name: high
+        type: decimal(30,13)
+        nullable: true
+        default: NULL
+        description: "Highest price during the day"
+      
+      - name: low
+        type: decimal(30,13)
+        nullable: true
+        default: NULL
+        description: "Lowest price during the day"
+      
+      - name: close
+        type: decimal(30,13)
+        nullable: true
+        default: NULL
+        description: "Closing price for the day"
+      
+      - name: volume
+        type: int(9)
+        nullable: true
+        default: NULL
+        description: "Trading volume for the day"
+
+relationships:
+  - name: company_to_price
+    type: one-to-many
+    description: "One company can have many price records"
+    from:
+      table: stocks
+      column: symbol
+    to:
+      table: stock_prices
+      column: symbol
+
+common_queries:
+  # - name: "Average closing price by sector"
+  #   description: "Calculate the average closing price for companies grouped by sector"
+  #   sql: "SELECT c.sector, AVG(p.close) as avg_close FROM company c JOIN price p ON c.company_id = p.company_id GROUP BY c.sector"
+  
+  # - name: "Companies with highest market cap"
+  #   description: "List companies in descending order of market capitalization"
+  #   sql: "SELECT name, symbol, market_cap FROM company ORDER BY market_cap DESC"
+  
+  # - name: "Price ranges by company"
+  #   description: "Shows the min, max, and average prices for each company"
+  #   sql: "SELECT c.name, MIN(p.close) as min_price, MAX(p.close) as max_price, AVG(p.close) as avg_price FROM company c JOIN price p ON c.company_id = p.company_id GROUP BY c.name"
