@@ -11,14 +11,14 @@ import yaml
 from typing import Dict, List, Tuple, Any
 
 # Load Gemini API key from environment or use the one from the extraction script
-GEMINI_API_KEY = .
+GEMINI_API_KEY = ""# Your Gemini API key
 
 # Database configuration
 DB_CONFIG = {
-    "host": "sql12.freesqldatabase.com",
-    "database": "sql12768918",
-    "user": "sql12768918",
-    "password": "rLtzEgX3Mh",
+    "host": "", # Your host
+    "database": "", # Your database
+    "user": "", # Your user
+    "password": "", # Your password
     "port": 3306
 }
 
